@@ -12,10 +12,26 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Unzip archive
         run: |
+          if [ ! -f "نسخة Railway.zip" ]; then
+            git show "33a6583:نسخة Railway.zip" > "نسخة Railway.zip"
+          fi
           unzip -o "نسخة Railway.zip" -d .
           rm -f "نسخة Railway.zip"
+          if [ ! -f Dockerfile ] && [ ! -f package.json ]; then
+            shopt -s dotglob nullglob
+            for d in */; do
+              if [ "$d" != ".github/" ] && { [ -f "${d}Dockerfile" ] || [ -f "${d}package.json" ]; }; then
+                mv "$d"* .
+                rmdir "$d" || true
+                break
+              fi
+            done
+          fi
+          ls -la
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
