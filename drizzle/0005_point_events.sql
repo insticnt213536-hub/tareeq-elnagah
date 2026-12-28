@@ -1,0 +1,9 @@
+CREATE TABLE point_events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  student_id INTEGER NOT NULL,
+  kind TEXT NOT NULL,
+  points INTEGER NOT NULL,
+  detail TEXT NOT NULL DEFAULT '',
+  day_key TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL
+);
